@@ -1,0 +1,17 @@
+target/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+.vscode/
+.idea/
+*.iml
+*.log
+.classpath
+.project
+.settings/
+
+*.backup
