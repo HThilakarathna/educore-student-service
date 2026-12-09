@@ -35,7 +35,7 @@ jobs:
         run: test -f target/site/jacoco/jacoco.xml
 
       - name: Authenticate to SonarCloud
-        uses: SonarSource/sonarqube-auth-action@v1.2
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfc4f4399446da1e12772709ad
         id: auth
 
       - name: SonarCloud SAST and Quality Gate
@@ -46,3 +46,4 @@ jobs:
             -Dsonar.coverage.jacoco.xmlReportPaths=target/site/jacoco/jacoco.xml \
             -Dsonar.qualitygate.wait=true \
             -Dsonar.qualitygate.timeout=300
+
