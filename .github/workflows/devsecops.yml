@@ -48,3 +48,21 @@ jobs:
             -Dsonar.qualitygate.timeout=300
 
 
+
+      - name: Build Docker image with Git SHA
+        run: docker build --pull -t educore-student-service:${{ github.sha }} .
+
+      - name: Verify Docker image
+        run: docker image inspect educore-student-service:${{ github.sha }}
+
+      - name: Trivy vulnerability scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
+        with:
+          scan-type: 'image'
+          image-ref: 'educore-student-service:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: 'os,library'
+          severity: 'CRITICAL'
+          timeout: '10m0s'
